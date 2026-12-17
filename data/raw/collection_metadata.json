@@ -1,0 +1,204 @@
+{
+  "source": "https://data.wa.gov/Transportation/Electric-Vehicle-Title-and-Registration-Activity/rpr4-cgyd/about_data",
+  "api": "https://data.wa.gov/resource/rpr4-cgyd.json",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "publisher_license": "ODBL",
+  "source_revision": [
+    1795048283,
+    1795047387
+  ],
+  "schema": {
+    "electric_vehicle_type": {
+      "type": "text",
+      "description": "This distinguishes the vehicle as all electric, plug-in hybrid, or compressed natural gas."
+    },
+    "vin_1_10": {
+      "type": "text",
+      "description": "This represents the first 10 characters of each vehicle's Vehicle Identification Number (VIN)."
+    },
+    "dol_vehicle_id": {
+      "type": "text",
+      "description": "This is a unique identification number for each vehicle present in this dataset."
+    },
+    "model_year": {
+      "type": "number",
+      "description": "This is the model year of the vehicle as determined by decoding the Vehicle Identification Number (VIN)."
+    },
+    "make": {
+      "type": "text",
+      "description": "This is the manufacturer of the vehicle as determined by decoding the Vehicle Identification Number (VIN)."
+    },
+    "model": {
+      "type": "text",
+      "description": "This is the model of the vehicle as determined by decoding the Vehicle Identification Number (VIN)."
+    },
+    "vehicle_primary_use": {
+      "type": "text",
+      "description": "This describes the intended use as defined by WAC 308-96A-099. This is sometimes referred to as \u2018use class\u2019."
+    },
+    "electric_range": {
+      "type": "number",
+      "description": "This tells how far a vehicle can travel purely on its electric charge."
+    },
+    "odometer_reading": {
+      "type": "number",
+      "description": "This is the odometer value provided by the vehicle owner at the time of the title transaction. You should consider the 'Odometer Reading Description' when reviewing this field."
+    },
+    "odometer_code": {
+      "type": "text",
+      "description": "This is the description of the odometer reading that was recorded at the time the transaction occurred. This value is associated with the 'Odometer Reading' field."
+    },
+    "new_or_used_vehicle": {
+      "type": "text",
+      "description": "A vehicle is considered 'New' if it is being sold by the manufacturer to the first owner. Otherwise it is considered 'Used'."
+    },
+    "sale_price": {
+      "type": "number",
+      "description": "This is the amount that was reported to have been paid for a vehicle. A value of zero indicates that the sale price was not available."
+    },
+    "date_of_vehicle_sale": {
+      "type": "calendar_date",
+      "description": "This is the day on which the vehicle changed ownership."
+    },
+    "transaction_type": {
+      "type": "text",
+      "description": "This is the category of activity that was performed as defined by Department of Licensing."
+    },
+    "transaction_date": {
+      "type": "calendar_date",
+      "description": "This is the month, day, and/or year the activity took place."
+    },
+    "transaction_year": {
+      "type": "number",
+      "description": "This describes the 12 month period, beginning with January and ending with December, that the activity or status occurred within."
+    },
+    "county": {
+      "type": "text",
+      "description": "This is the geographic region of the state associated with the record. These addresses may be located in other states."
+    },
+    "city": {
+      "type": "text",
+      "description": "This is the city in which the registered owner resides. Vehicles registered in Washington state may be located in other states."
+    },
+    "state_of_residence": {
+      "type": "text",
+      "description": "This is the geographic region of the country associated with the record. These addresses may be located in other states."
+    },
+    "zip": {
+      "type": "text",
+      "description": "This is the 5 digit number that the United States Postal Service (USPS) uses to route mail to the associated address."
+    },
+    "hb_2042_clean_alternative_fuel_vehicle_cafv_eligibility": {
+      "type": "text",
+      "description": "This shows if vehicle title transactions were eligible for the sales tax exemption authorized by House Bill (HB) 2042 during the 2019 Legislative Session. If not eligible, reasons are provided."
+    },
+    "meets_2019_hb_2042_electric_range_requirement": {
+      "type": "checkbox",
+      "description": "This shows if the vehicle meets the electric range requirement authorized by House Bill (HB) 2042 during the 2019 Legislative Session. This field displays 'True' if the vehicle model can travel 30 miles or more solely on electricity. Otherwise, 'False' will be displayed."
+    },
+    "meets_2019_hb_2042_sale_date_requirement": {
+      "type": "checkbox",
+      "description": "This shows if the vehicle meets the sale date requirement authorized by House Bill (HB) 2042 during the 2019 Legislative Session. The field displays 'True' if the vehicle was sold between August 1, 2019 and July 31, 2025. Otherwise, 'False' will be displayed."
+    },
+    "meets_2019_hb_2042_sale_price_value_requirement": {
+      "type": "checkbox",
+      "description": "This shows if the vehicle meets the sale price/value requirement authorized by House Bill (HB) 2042 during the 2019 Legislative Session. The field displays 'True' if the vehicle sale price/value was $45,000 or less for new vehicles, or $30,000 or less for used vehicles. Otherwise, 'False' will be displayed."
+    },
+    "_2019_hb_2042_battery_range_requirement": {
+      "type": "text",
+      "description": "This field displays \u2018Meets battery range requirement\u2019 if the vehicle model can travel 30 miles or more solely on electricity. Otherwise, it will display the reason why the requirement is not met."
+    },
+    "_2019_hb_2042_purchase_date_requirement": {
+      "type": "text",
+      "description": "This field displays \u2018Meets purchase date requirement\u2019 for title transactions for vehicles between August 1, 2019 and July 31, 2025. Otherwise, it will display the reason why the requirement is not met."
+    },
+    "_2019_hb_2042_sale_price_value_requirement": {
+      "type": "text",
+      "description": "This field displays \u2018Meets title transaction requirement\u2019 when the vehicle sale price/value was $45,000 or less for new vehicles, or $30,000 or less for used vehicles. Otherwise, it will display the reason why the requirement is not met."
+    },
+    "electric_vehicle_fee_paid": {
+      "type": "text",
+      "description": "This fee is charged when qualifying vehicles renew registration. This indicates if it was collected during the transaction."
+    },
+    "transportation_electrification_fee_paid": {
+      "type": "text",
+      "description": "This fee is charged when qualifying vehicles renew registration. This indicates if it was collected during the transaction."
+    },
+    "hybrid_vehicle_electrification_fee_paid": {
+      "type": "text",
+      "description": "This fee is charged when qualifying vehicles renew registration. This indicates if it was collected during the transaction."
+    },
+    "census_tract_2020": {
+      "type": "text",
+      "description": "The Geographic Identifier (GEOID) is a combination of the state, county, and census tract codes as assigned by the United States Census Bureau in the 2020 census. This is also known as Census Tract. More information can be found here: https://www.census.gov/programs-surveys/geography/about/glossary.html#par_textimage_13 https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html"
+    },
+    "legislative_district": {
+      "type": "text",
+      "description": "This is the specific section of Washington State that the vehicle's owner resides in, as represented in the state legislature."
+    },
+    "electric_utility": {
+      "type": "text",
+      "description": "This is the electric power retail service territories serving the address of the registered vehicle. All ownership types for areas in Washington are included: federal, investor owned, municipal, political subdivision, and cooperative. If the address for the registered vehicle falls into an area with overlapping electric power retail service territories then a single pipe | delimits utilities of same TYPE and a double pipe || delimits utilities of different types. We combined vehicle address and Homeland Infrastructure Foundation Level Database (HIFLD) (https://gii.dhs.gov/HIFLD) Retail_Service_Territories feature layer using a geographic information system to assign values for this field. Blanks occur for vehicles with addresses outside of Washington or for addresses falling into areas in Washington not containing a mapped electric power retail service territory in the source data."
+    }
+  },
+  "sample_field_names": [
+    "_2019_hb_2042_battery_range_requirement",
+    "_2019_hb_2042_purchase_date_requirement",
+    "_2019_hb_2042_sale_price_value_requirement",
+    "census_tract_2020",
+    "city",
+    "county",
+    "dol_vehicle_id",
+    "electric_range",
+    "electric_utility",
+    "electric_vehicle_fee_paid",
+    "electric_vehicle_type",
+    "hb_2042_clean_alternative_fuel_vehicle_cafv_eligibility",
+    "hybrid_vehicle_electrification_fee_paid",
+    "legislative_district",
+    "make",
+    "meets_2019_hb_2042_electric_range_requirement",
+    "meets_2019_hb_2042_sale_date_requirement",
+    "meets_2019_hb_2042_sale_price_value_requirement",
+    "model",
+    "model_year",
+    "new_or_used_vehicle",
+    "odometer_code",
+    "odometer_reading",
+    "sale_price",
+    "state_of_residence",
+    "transaction_date",
+    "transaction_type",
+    "transaction_year",
+    "transportation_electrification_fee_paid",
+    "vehicle_primary_use",
+    "vin_1_10",
+    "zip"
+  ],
+  "dataset_rows": 1964093,
+  "candidate_groups": [
+    {
+      "transaction_type": "Transfer Title",
+      "n": "83857"
+    },
+    {
+      "transaction_type": "Original Title",
+      "n": "66425"
+    }
+  ],
+  "revision": [
+    1795048283,
+    1795047387
+  ],
+  "where": "upper(new_or_used_vehicle) = 'USED' AND sale_price > 0 AND date_of_vehicle_sale IS NOT NULL AND (starts_with(upper(electric_vehicle_type), 'BATTERY ELECTRIC') OR starts_with(upper(electric_vehicle_type), 'PLUG-IN HYBRID')) AND transaction_type IN ('Original Title', 'Transfer Title')",
+  "limit": 20000,
+  "status": "collected",
+  "collected_at_utc": "2026-12-07T09:11:34.865958+00:00",
+  "selected_title_labels": [
+    "Original Title",
+    "Transfer Title"
+  ],
+  "matching_title_rows": 150282,
+  "collected_rows": 20000,
+  "order": "date_of_vehicle_sale DESC, :id ASC"
+}

@@ -1,0 +1,75 @@
+{
+  "model": "Random Forest",
+  "split": {
+    "train": {
+      "rows": 11100,
+      "first_day": "2026-04-24",
+      "last_day": "2026-08-24"
+    },
+    "validation": {
+      "rows": 887,
+      "first_day": "2026-08-25",
+      "last_day": "2026-09-18"
+    },
+    "test": {
+      "rows": 3129,
+      "first_day": "2026-09-19",
+      "last_day": "2026-10-31"
+    }
+  },
+  "split_audit": {
+    "eligible_rows": 20000,
+    "retained_rows": 15116,
+    "excluded_rows": 4884,
+    "partitions": {
+      "train": {
+        "date_window_rows": 13901,
+        "vehicle_overlap_exclusions": 107,
+        "missing_filing_date_exclusions": 0,
+        "pre_sale_filing_exclusions": 0,
+        "late_filing_exclusions": 2694,
+        "kept_rows": 11100,
+        "filing_cutoff_exclusive": "2026-08-25"
+      },
+      "validation": {
+        "date_window_rows": 2970,
+        "vehicle_overlap_exclusions": 8,
+        "missing_filing_date_exclusions": 0,
+        "pre_sale_filing_exclusions": 0,
+        "late_filing_exclusions": 2075,
+        "kept_rows": 887,
+        "filing_cutoff_exclusive": "2026-09-19"
+      },
+      "test": {
+        "date_window_rows": 3129,
+        "vehicle_overlap_exclusions": 0,
+        "missing_filing_date_exclusions": 0,
+        "pre_sale_filing_exclusions": 0,
+        "late_filing_exclusions": 0,
+        "kept_rows": 3129,
+        "filing_cutoff_exclusive": null
+      }
+    }
+  },
+  "selected_model": {
+    "mae": 5098.710907893297,
+    "mse": 158959043.66647056,
+    "rmse": 12607.896084060598,
+    "r2": 0.5947246007798632,
+    "mape_percent": 841.2867753766438,
+    "wape_percent": 17.380306492577503
+  },
+  "dummy_median": {
+    "mae": 11433.409993608184,
+    "mse": 392525758.74925894,
+    "rmse": 19812.26283767856,
+    "r2": -0.0007674298486495257,
+    "mape_percent": 3074.482398240594,
+    "wape_percent": 38.97380603332049
+  },
+  "percentage_error_diagnostics": {
+    "low_price_threshold_usd": 500,
+    "low_price_rows": 16,
+    "low_price_share_of_mape_numerator_percent": 95.1135577006979
+  }
+}

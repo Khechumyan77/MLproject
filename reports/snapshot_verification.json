@@ -1,0 +1,20 @@
+{
+  "source": "https://data.wa.gov/Transportation/Electric-Vehicle-Title-and-Registration-Activity/rpr4-cgyd/about_data",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "collected_at_utc": "2026-12-07T09:11:34.865958+00:00",
+  "dataset_rows": 1964093,
+  "matching_title_rows": 150282,
+  "raw_rows": 20000,
+  "raw_columns": 34,
+  "earliest_sale": "2026-04-24",
+  "latest_sale": "2026-10-31",
+  "sha256": "d954c087d4adccafe46d4a1d109a95ef624f263761860be9bdc057446564e62a",
+  "title_counts": {
+    "Transfer Title": 10370,
+    "Original Title": 9630
+  },
+  "powertrain_counts": {
+    "Battery Electric Vehicle (BEV)": 15853,
+    "Plug-in Hybrid Electric Vehicle (PHEV)": 4147
+  }
+}

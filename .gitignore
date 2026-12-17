@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/.collection/
+data/raw/vehicles_raw.csv
+data/processed/vehicles_cleaned.csv
+models/*.joblib

@@ -1,0 +1,38 @@
+[
+  [
+    "price_distribution",
+    "Median price was $28,569; the 5th and 95th percentiles were $5,359 and $62,500. The log axis reveals the low-price tail."
+  ],
+  [
+    "make_medians",
+    "PORSCHE led eligible makes with a median of $74,000. Model mix may explain differences."
+  ],
+  [
+    "powertrain",
+    "Group medians in USD were BEV $28,480, PHEV $28,995. The groups can differ in age and manufacturer mix. Positive range coverage was 18.1% for BEV, 100.0% for PHEV."
+  ],
+  [
+    "vehicle_age",
+    "Spearman correlation was -0.61 across 20,000 complete pairs. Within powertrain: BEV -0.57 (n=15,853), PHEV -0.73 (n=4,147). Missing measurements may be selective."
+  ],
+  [
+    "odometer_reading",
+    "Spearman correlation was -0.55 across 19,903 complete pairs. Within powertrain: BEV -0.50 (n=15,766), PHEV -0.74 (n=4,137). Missing measurements may be selective."
+  ],
+  [
+    "electric_range",
+    "Spearman correlation was -0.32 across 7,021 complete pairs. Within powertrain: BEV 0.63 (n=2,874), PHEV 0.18 (n=4,147). Missing measurements may be selective."
+  ],
+  [
+    "correlation",
+    "Pairwise complete rank correlations summarize monotone association. Each cell may use a different sample, and causal claims require additional evidence."
+  ],
+  [
+    "monthly_prices",
+    "Across 7 months with at least 20 sales, monthly medians ranged from $25,990 to $29,360. Composition and inflation may affect the trend."
+  ],
+  [
+    "pair_plot",
+    "Complete-case pairs illustrate spread and possible interactions. The sample can underrepresent vehicles with missing odometer data."
+  ]
+]

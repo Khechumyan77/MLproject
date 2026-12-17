@@ -1,0 +1,16 @@
+{
+  "raw_rows": 20000,
+  "raw_columns": 34,
+  "ineligible_transaction": 0,
+  "invalid_or_unreported_price": 0,
+  "invalid_sale_date": 0,
+  "invalid_model_year": 0,
+  "duplicate_snapshot_rows": 0,
+  "repeated_identified_sale": 0,
+  "odometer_values_set_missing": 97,
+  "electric_range_values_set_missing": 12979,
+  "prices_under_500_retained": 81,
+  "prices_over_150000_retained": 21,
+  "clean_rows": 20000,
+  "missing_vehicle_ids": 0
+}

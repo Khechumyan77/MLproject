@@ -1,0 +1,9 @@
+{
+  "average_residual_usd": -1219.4626549718778,
+  "median_residual_usd": -905.5378703574243,
+  "median_absolute_error_usd": 3300.5412417730986,
+  "p90_absolute_error_usd": 10323.484074450365,
+  "highest_permutation_feature": "make",
+  "highest_permutation_mae_usd": 3735.3600833442483,
+  "largest_absolute_error_usd": 524598.1397591602
+}
