@@ -52,7 +52,7 @@ def run(stage, *, display_charts=True):
         print(json.dumps(verification, indent=2))
         return
     if not RAW.exists():
-        raise FileNotFoundError("Run notebook 01 to collect or verify the data")
+        raise FileNotFoundError("Run stage 1 of the notebook to collect or verify the data")
     if stage == 2:
         frame = pd.read_csv(RAW, dtype={":id": "string", "dol_vehicle_id": "string"}, low_memory=False)
         print("Shape:", frame.shape)

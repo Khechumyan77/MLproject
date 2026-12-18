@@ -2,6 +2,15 @@
 
 A French University in Armenia (UFAR) final Machine Learning assignment. The project estimates reported used BEV and PHEV sale prices in nominal US dollars and compares seven regression algorithms on later Washington sales.
 
+## Start here
+
+[Open the complete notebook](notebooks/EV_Price_Prediction.ipynb) to see both parts of the assignment, including saved outputs:
+
+- **Part I:** data collection, understanding, cleaning, preprocessing, EDA and feature engineering.
+- **Part II:** training and selection of seven regressors, final evaluation, model interpretation and an example price prediction.
+
+[Technical report (PDF)](reports/technical_report.pdf) · [Slides (PowerPoint)](reports/presentation.pptx) · [Local prediction demo](#predict)
+
 ## Results
 
 The existing CSV was verified against the Socrata snapshot metadata and retained unchanged. The source had **1,964,093** records and **150,282** matching title transactions. The 34-field sample contains **20,000** sales from April 24 through October 31, 2026. All 20,000 remained after cleaning. The audit marked 97 unreliable odometer values and 12,979 nonpositive range values as missing.
@@ -10,7 +19,9 @@ Random Forest was selected with validation MAE **$5,174** and forward-CV MAE **$
 
 Sale-day boundaries and label-availability cutoffs produced **11,100 train**, **887 validation** and **3,129 test** records. In addition to keeping vehicle IDs disjoint, the split uses title transaction date as a proxy for label availability. The public monthly release schedule can introduce further delay. The relatively small validation set favors promptly filed sales. In the included run,
 vehicle overlap excluded 115 rows before filing cutoffs excluded a further 4,769.
-See `split_audit` in `reports/test_metrics.json` for the per-partition reconciliation.
+See [test metrics and split audit](reports/test_metrics.json) for the row counts and [model comparison](reports/model_comparison.csv) for all seven models.
+
+![Random Forest predictions compared with reported sale prices](reports/figures/actual_predicted.png)
 
 ## Source and license
 
@@ -29,27 +40,28 @@ python -m pytest -q
 
 The direct dependency pins match the versions used in the completed run. Requests 2.34.2 supports the installed chardet 7.7.0 required by ReportLab. The isolated environment passed `pip check`. The collection lock uses POSIX file locking.
 
-## Inspect or collect data
+The repository includes the frozen dataset and fitted model. After setup, you can open the notebook to view the saved results or run the prediction demo without collecting fresh data or retraining.
+
+## Inspect or collect data (optional)
 
 ```bash
 python -m src.data_collection --inspect-only
 python -m src.data_collection --limit 20000
 ```
 
-If the verified raw snapshot already exists, skip both commands and start with notebook 01. For a fresh run, the first command displays live field definitions, observed sample field names, total volume and qualifying counts by transaction type. The second collects recent qualifying records, keeps interrupted pages in `data/raw/.collection/`, and finalizes the CSV and metadata after verification. Re-running collection reuses a completed snapshot. For a fresh run, archive the raw CSV, metadata and staging folder together. If anonymous access is rate limited and you have a Socrata app token, export `SOCRATA_APP_TOKEN` in the shell. Collection honors retry limits and rate-limit headers.
+If the verified raw snapshot already exists, skip both collection commands and start at the top of the complete notebook. For a fresh run, the first command displays live field definitions, observed sample field names, total volume and qualifying counts by transaction type. The second collects recent qualifying records, keeps interrupted pages in `data/raw/.collection/`, and finalizes the CSV and metadata after verification. Re-running collection reuses a completed snapshot. For a fresh run, archive the raw CSV, metadata and staging folder together. If anonymous access is rate limited and you have a Socrata app token, export `SOCRATA_APP_TOKEN` in the shell. Collection honors retry limits and rate-limit headers.
 
-## Execute the notebooks and build reports
+## Execute the notebook and build reports
 
 ```bash
 python -m ipykernel install --prefix "$VIRTUAL_ENV" --name ufar-ev --display-name "UFAR EV"
-for notebook in notebooks/*.ipynb; do
-  jupyter nbconvert --to notebook --execute --inplace \
-    --ExecutePreprocessor.kernel_name=ufar-ev --ExecutePreprocessor.timeout=3600 "$notebook" || break
-done
+jupyter nbconvert --to notebook --execute --inplace \
+  --ExecutePreprocessor.kernel_name=ufar-ev --ExecutePreprocessor.timeout=3600 \
+  notebooks/EV_Price_Prediction.ipynb
 python -m src.reporting
 ```
 
-Notebooks 01–06 cover collection, profiling, cleaning, preprocessing, EDA and features. Notebooks 07–09 fit, evaluate and interpret the models. Keep the order shown. Check collection success before the notebook run. Notebook 01 verifies the existing CSV before proceeding. On environments where kernel sockets are unavailable, use the Jupyter in-process kernel instead.
+Run the cells in order. The opening stage verifies the existing CSV before proceeding. On environments where kernel sockets are unavailable, use the in-process kernel instead:
 
 ```bash
 python -m src.execute_notebooks
@@ -69,6 +81,16 @@ regenerate it; load only model files you trust.
 
 ## Predict
 
+To open the local browser form:
+
+```bash
+python predict_web.py
+```
+
+Open [localhost:8765](http://127.0.0.1:8765/) if your browser does not open automatically. This demo runs on your computer; it is not a hosted app.
+
+For the terminal version:
+
 ```bash
 python predict.py
 python predict.py --vehicle TESLA "MODEL 3" BEV 2021 43000 2026-10-15
@@ -79,10 +101,10 @@ The CLI accepts make, model, BEV or PHEV, model year, odometer miles and expecte
 ## Project files and output
 
 - `src/` contains API, preprocessing, fitting, evaluation, chart and report modules.
-- `notebooks/` contains the two stages of the assignment and the reasoning behind their decisions.
+- `notebooks/` contains the single notebook with both parts of the assignment.
 - `data/` receives the raw CSV, source metadata, and cleaned CSV.
 - `models/` receives the selected training-fit joblib pipeline.
-- `reports/` contains the technical report, source dictionary, slides and study guide. The completed run includes figures, descriptive statistics, a cleaning audit, a model comparison, test metrics and diagnostics.
+- `reports/` contains the technical report, data dictionary, slides, study guide and [historical review notes](reports/review_notes.md). The completed run includes figures, descriptive statistics, a cleaning audit, a model comparison, test metrics and diagnostics.
 - `tests/` checks transport, cleaning, temporal separation and CLI validation.
 
 ## Limitations
